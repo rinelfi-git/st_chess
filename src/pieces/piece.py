@@ -1,8 +1,11 @@
 from abc import ABC, abstractmethod
 from enum import StrEnum
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from src.utils.location import Location
+
+if TYPE_CHECKING:
+	from src.cell import Cell
 
 ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets" / "chess-pieces-png" / "color"
 
@@ -13,38 +16,54 @@ class PieceColor(StrEnum):
 class Piece(ABC):
 	color: PieceColor
 
-	def __init__(self, location: Location):
-		self.location = location
-		self.possible_moves = []
+	def __init__(self, cell: Cell):
+		self.possible_moves: list[Cell] = []
+		# une pièce existe toujours sur une cellule
+		cell.place(self)
 
 	@abstractmethod
-	def compute_possible_moves(self) -> list[Location]:
+	def compute_possible_moves(self) -> list[Cell]:
 		pass
 
-	def move(self, new_location: Location) -> Location:
-		if new_location not in self.possible_moves:
+	def move(self, new_cell: Cell) -> Cell:
+		if new_cell not in self.possible_moves:
 			raise ValueError("Invalid move")
-		self.location = new_location
-		return self.location
+		self.cell.piece = None
+		new_cell.place(self)
+		return new_cell
 
 class Pawn(Piece):
-	def __init__(self, location: Location):
-		super().__init__(location)
+	def __init__(self, cell: Cell):
+		super().__init__(cell)
 		self.first_move = True
+
+	def compute_possible_moves(self) -> list[Cell]:
+		# shortcut: aucun coup calculé, à implémenter avec les règles de la pièce
+		return []
 	
 	
 
 class King(Piece):
-	pass
+	def compute_possible_moves(self) -> list[Cell]:
+		# shortcut: aucun coup calculé, à implémenter avec les règles de la pièce
+		return []
 
 class Queen(Piece):
-	pass
+	def compute_possible_moves(self) -> list[Cell]:
+		# shortcut: aucun coup calculé, à implémenter avec les règles de la pièce
+		return []
 
 class Rook(Piece):
-	pass
+	def compute_possible_moves(self) -> list[Cell]:
+		# shortcut: aucun coup calculé, à implémenter avec les règles de la pièce
+		return []
 
 class Bishop(Piece):
-	pass
+	def compute_possible_moves(self) -> list[Cell]:
+		# shortcut: aucun coup calculé, à implémenter avec les règles de la pièce
+		return []
 
 class Knight(Piece):
-	pass
+	def compute_possible_moves(self) -> list[Cell]:
+		# shortcut: aucun coup calculé, à implémenter avec les règles de la pièce
+		return []
