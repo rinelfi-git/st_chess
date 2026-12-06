@@ -89,8 +89,7 @@ class Pawn(Piece):
 		moved = super().move(new_cell)
 		self.first_move = False
 		return moved
-	
-	
+
 
 class King(Piece):
 	directions = (TOP, DOWN, LEFT, RIGHT, TOP_LEFT, TOP_RIGHT, DOWN_LEFT, DOWN_RIGHT)

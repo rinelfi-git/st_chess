@@ -14,8 +14,6 @@ class Board:
 		if cell not in piece.possible_moves(self.cells):
 			raise ValueError("Invalid move")
 		if cell.has_piece():
-			if cell.piece.color == piece.color:
-				raise ValueError("Invalid move")
 			# élimination : la pièce adverse n'existe plus
 			cell.piece = None
 		piece.move(cell)
