@@ -1,4 +1,4 @@
-from abc import ABC, abstractmethod
+from abc import ABC
 from enum import StrEnum
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -15,14 +15,34 @@ class PieceColor(StrEnum):
 
 class Piece(ABC):
 	color: PieceColor
+	directions: tuple[tuple[int, int], ...] = ()
+	# la pièce glisse jusqu'au premier obstacle (dame, tour, fou)
+	sliding = False
 
 	def __init__(self, cell: Cell):
 		# une pièce existe toujours sur une cellule
 		cell.place(self)
 
-	@abstractmethod
 	def possible_moves(self, cells: list[list[Cell]]) -> list[Cell]:
-		pass
+		moves = []
+		for dx, dy in self.directions:
+			x, y = self.cell.x + dx, self.cell.y + dy
+			while 0 <= x < 8 and 0 <= y < 8:
+				cell = cells[y][x]
+				if cell.has_piece():
+					# obstacle : jouable seulement si la pièce est adverse
+					if cell.piece.color != self.color:
+						moves.append(cell)
+					break
+				moves.append(cell)
+				if not self.sliding:
+					break
+				x, y = x + dx, y + dy
+		return moves
+
+	def attack_points(self, cells: list[list[Cell]]) -> list[Cell]:
+		# coups possibles qui prennent une pièce adverse
+		return [cell for cell in self.possible_moves(cells) if cell.has_piece()]
 
 	def move(self, new_cell: Cell) -> Cell:
 		self.cell.piece = None
@@ -45,6 +65,7 @@ class Pawn(Piece):
 			moves.append(cells[y + self.step][x])
 			if self.first_move and 0 <= y + 2 * self.step < 8 and not cells[y + 2 * self.step][x].has_piece():
 				moves.append(cells[y + 2 * self.step][x])
+		# le pion ne prend qu'en diagonale, sur une pièce adverse
 		for dx in (-1, 1):
 			if 0 <= x + dx < 8:
 				target = cells[y + self.step][x + dx]
@@ -60,26 +81,19 @@ class Pawn(Piece):
 	
 
 class King(Piece):
-	def possible_moves(self, cells: list[list[Cell]]) -> list[Cell]:
-		# shortcut: aucun coup calculé, à implémenter avec les règles de la pièce
-		return []
+	directions = ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1), (-1, 1), (1, 1))
 
 class Queen(Piece):
-	def possible_moves(self, cells: list[list[Cell]]) -> list[Cell]:
-		# shortcut: aucun coup calculé, à implémenter avec les règles de la pièce
-		return []
+	directions = ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1), (-1, 1), (1, 1))
+	sliding = True
 
 class Rook(Piece):
-	def possible_moves(self, cells: list[list[Cell]]) -> list[Cell]:
-		# shortcut: aucun coup calculé, à implémenter avec les règles de la pièce
-		return []
+	directions = ((0, -1), (0, 1), (-1, 0), (1, 0))
+	sliding = True
 
 class Bishop(Piece):
-	def possible_moves(self, cells: list[list[Cell]]) -> list[Cell]:
-		# shortcut: aucun coup calculé, à implémenter avec les règles de la pièce
-		return []
+	directions = ((-1, -1), (1, -1), (-1, 1), (1, 1))
+	sliding = True
 
 class Knight(Piece):
-	def possible_moves(self, cells: list[list[Cell]]) -> list[Cell]:
-		# shortcut: aucun coup calculé, à implémenter avec les règles de la pièce
-		return []
+	directions = ((1, 2), (2, 1), (2, -1), (1, -2), (-1, -2), (-2, -1), (-2, 1), (-1, 2))
