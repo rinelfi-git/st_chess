@@ -9,6 +9,18 @@ if TYPE_CHECKING:
 
 ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets" / "chess-pieces-png"
 
+# (dx, dy) : y augmente vers le bas de l'écran
+TOP = (0, -1)
+DOWN = (0, 1)
+LEFT = (-1, 0)
+RIGHT = (1, 0)
+TOP_LEFT = (-1, -1)
+TOP_RIGHT = (1, -1)
+DOWN_LEFT = (-1, 1)
+DOWN_RIGHT = (1, 1)
+# sauts en L du cavalier
+JUMP = ((1, 2), (2, 1), (2, -1), (1, -2), (-1, -2), (-2, -1), (-2, 1), (-1, 2))
+
 class PieceColor(StrEnum):
 	WHITE = "white"
 	BLACK = "black"
@@ -81,19 +93,19 @@ class Pawn(Piece):
 	
 
 class King(Piece):
-	directions = ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1), (-1, 1), (1, 1))
+	directions = (TOP, DOWN, LEFT, RIGHT, TOP_LEFT, TOP_RIGHT, DOWN_LEFT, DOWN_RIGHT)
 
 class Queen(Piece):
-	directions = ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1), (-1, 1), (1, 1))
+	directions = (TOP, DOWN, LEFT, RIGHT, TOP_LEFT, TOP_RIGHT, DOWN_LEFT, DOWN_RIGHT)
 	sliding = True
 
 class Rook(Piece):
-	directions = ((0, -1), (0, 1), (-1, 0), (1, 0))
+	directions = (TOP, DOWN, LEFT, RIGHT)
 	sliding = True
 
 class Bishop(Piece):
-	directions = ((-1, -1), (1, -1), (-1, 1), (1, 1))
+	directions = (TOP_LEFT, TOP_RIGHT, DOWN_LEFT, DOWN_RIGHT)
 	sliding = True
 
 class Knight(Piece):
-	directions = ((1, 2), (2, 1), (2, -1), (1, -2), (-1, -2), (-2, -1), (-2, 1), (-1, 2))
+	directions = JUMP
