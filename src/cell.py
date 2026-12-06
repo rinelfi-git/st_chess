@@ -1,5 +1,4 @@
 from src.pieces.piece import Piece
-from src.utils.location import Location
 
 LIGHT_SQUARE_COLOR = (240, 217, 181)
 DARK_SQUARE_COLOR = (181, 136, 99)
@@ -7,8 +6,9 @@ TEAL_COLOR = (0, 128, 128)
 
 
 class Cell:
-	def __init__(self, location: Location, color: tuple[int, int, int]):
-		self.location = location
+	def __init__(self, x: int, y: int, color: tuple[int, int, int]):
+		self.x = x
+		self.y = y
 		self.color = color
 		self.active = False
 		self.piece: Piece | None = None
@@ -30,4 +30,4 @@ class Cell:
 
 def create_cells() -> list[list[Cell]]:
 	# case en haut à gauche (a8) claire ; x = colonne, y = ligne depuis le haut
-	return [[Cell(Location(x, y), LIGHT_SQUARE_COLOR if (x + y) % 2 == 0 else DARK_SQUARE_COLOR) for x in range(8)] for y in range(8)]
+	return [[Cell(x, y, LIGHT_SQUARE_COLOR if (x + y) % 2 == 0 else DARK_SQUARE_COLOR) for x in range(8)] for y in range(8)]

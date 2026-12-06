@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 import pygame
 
-from src.utils.location import Location
 
 if TYPE_CHECKING:
 	from src.cell import Cell
@@ -24,12 +23,12 @@ def load_piece_image(path: Path, size: int) -> pygame.Surface:
 
 
 def draw_cell(screen: pygame.Surface, cell: Cell, size: int) -> None:
-	pygame.draw.rect(screen, cell.current_color, (cell.location.x * size, cell.location.y * size, size, size))
+	pygame.draw.rect(screen, cell.current_color, (cell.x * size, cell.y * size, size, size))
 
 
 def draw_piece(screen: pygame.Surface, piece: Piece, size: int) -> None:
 	draw_cell(screen, piece.cell, size)
-	screen.blit(load_piece_image(piece.image, size), (piece.cell.location.x * size, piece.cell.location.y * size))
+	screen.blit(load_piece_image(piece.image, size), (piece.cell.x * size, piece.cell.y * size))
 
 
 def draw_board(screen: pygame.Surface, cells: list[list[Cell]]) -> None:
@@ -42,10 +41,10 @@ def draw_board(screen: pygame.Surface, cells: list[list[Cell]]) -> None:
 				draw_cell(screen, cell, size)
 
 
-def get_cell_location(screen: pygame.Surface, pos: tuple[int, int]) -> Location | None:
+def get_cell_location(screen: pygame.Surface, pos: tuple[int, int]) -> tuple[int, int] | None:
 	size = screen.get_width() // 8
 	x, y = pos[0] // size, pos[1] // size
 	# hors échiquier : bande restante quand la largeur n'est pas un multiple de 8
 	if x >= 8 or y >= 8:
 		return None
-	return Location(x, y)
+	return x, y

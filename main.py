@@ -1,6 +1,7 @@
 import pygame
 
-from src.cell import Cell, create_cells
+from src.board import Board
+from src.cell import Cell
 from src.pieces.black_piece import BlackBishop, BlackKing, BlackKnight, BlackPawn, BlackQueen, BlackRook
 from src.pieces.white_piece import WhiteBishop, WhiteKing, WhiteKnight, WhitePawn, WhiteQueen, WhiteRook
 from src.rendering import create_window, draw_board, get_cell_location
@@ -21,18 +22,18 @@ def main():
 	try:
 		screen = create_window()
 		clock = pygame.time.Clock()
-		cells = create_cells()
-		create_pieces(cells)
+		board = Board()
+		create_pieces(board.cells)
 		running = True
 		while running:
 			for event in pygame.event.get():
 				if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
 					running = False
 				elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-					location = get_cell_location(screen, event.pos)
-					if location is not None:
-						cells[location.y][location.x].toggle()
-			draw_board(screen, cells)
+					position = get_cell_location(screen, event.pos)
+					if position is not None:
+						board.select(board.cell_at(*position))
+			draw_board(screen, board.cells)
 			pygame.display.flip()
 			clock.tick(60)
 	finally:
