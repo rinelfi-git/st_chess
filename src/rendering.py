@@ -29,10 +29,7 @@ def draw_cell(screen: pygame.Surface, cell: Cell, size: int) -> None:
 
 def draw_piece(screen: pygame.Surface, piece: Piece, size: int) -> None:
 	draw_cell(screen, piece.cell, size)
-	piece_size = size // 2
-	# image centrée dans la case
-	offset = (size - piece_size) // 2
-	screen.blit(load_piece_image(piece.image, piece_size), (piece.cell.location.x * size + offset, piece.cell.location.y * size + offset))
+	screen.blit(load_piece_image(piece.image, size), (piece.cell.location.x * size, piece.cell.location.y * size))
 
 
 def draw_board(screen: pygame.Surface, cells: list[list[Cell]]) -> None:
