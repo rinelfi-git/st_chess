@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
 	from src.cell import Cell
 
-ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets" / "chess-pieces-png" / "color"
+ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets" / "chess-pieces-png"
 
 class PieceColor(StrEnum):
 	WHITE = "white"
