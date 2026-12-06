@@ -10,12 +10,8 @@ class Board:
 	def cell_at(self, x: int, y: int) -> Cell:
 		return self.cells[y][x]
 
-	def compute_possible_moves(self, piece: Piece) -> list[Cell]:
-		piece.possible_moves = piece.compute_possible_moves(self.cells)
-		return piece.possible_moves
-
 	def move(self, piece: Piece, cell: Cell) -> None:
-		if cell not in piece.possible_moves:
+		if cell not in piece.possible_moves(self.cells):
 			raise ValueError("Invalid move")
 		if cell.has_piece():
 			if cell.piece.color == piece.color:
@@ -28,12 +24,12 @@ class Board:
 		for row in self.cells:
 			for other in row:
 				other.active = False
-		if self.selected is not None and self.selected.has_piece() and cell in self.selected.piece.possible_moves:
+		if self.selected is not None and self.selected.has_piece() and cell in self.selected.piece.possible_moves(self.cells):
 			self.move(self.selected.piece, cell)
 			self.selected = None
 			return
 		self.selected = cell
 		cell.active = True
 		if cell.has_piece():
-			for move in self.compute_possible_moves(cell.piece):
+			for move in cell.piece.possible_moves(self.cells):
 				move.active = True
